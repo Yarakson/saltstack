@@ -1,0 +1,23 @@
+publisher_acl:
+  # Allow thatch to execute anything.
+  thatch:
+    - .*
+  # Allow fred to use test and pkg, but only on "web*" minions.
+  fred:
+    - web*:
+        - test.*
+        - pkg.*
+  # Allow admin and managers to use saltutil module functions
+  admin|manager_.*:
+    - saltutil.*
+  # Allow users to use only my_mod functions on "web*" minions with specific arguments.
+  user_.*:
+    - web*:
+        - 'my_mod.*':
+            args:
+              - 'a.*'
+              - 'b.*'
+            kwargs:
+              'kwa': 'kwa.*'
+              'kwb': 'kwb'
+
